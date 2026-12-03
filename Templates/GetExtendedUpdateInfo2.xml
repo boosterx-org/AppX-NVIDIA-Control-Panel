@@ -1,0 +1,10 @@
+<GetExtendedUpdateInfo2 xmlns="http://www.microsoft.com/SoftwareDistribution/Server/ClientWebService">
+  <updateIDs>
+    <UpdateIdentity><UpdateID>{{UPDATE_ID}}</UpdateID><RevisionNumber>{{REVISION}}</RevisionNumber></UpdateIdentity>
+  </updateIDs>
+  <infoTypes>
+    <XmlUpdateFragmentType>FileUrl</XmlUpdateFragmentType>
+    <XmlUpdateFragmentType>FileDecryption</XmlUpdateFragmentType>
+  </infoTypes>
+  <deviceAttributes>{{DEVICE_ATTRIBUTES}}</deviceAttributes>
+</GetExtendedUpdateInfo2>

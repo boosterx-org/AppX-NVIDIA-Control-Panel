@@ -1,0 +1,6 @@
+<GetCookie xmlns="http://www.microsoft.com/SoftwareDistribution/Server/ClientWebService">
+  <oldCookie><Expiration>2016-07-27T07:18:09Z</Expiration></oldCookie>
+  <lastChange>2015-10-21T17:01:07.1472913Z</lastChange>
+  <currentTime>{{CURRENT_TIME}}</currentTime>
+  <protocolVersion>2.50</protocolVersion>
+</GetCookie>
