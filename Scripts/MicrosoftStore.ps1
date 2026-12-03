@@ -50,7 +50,8 @@ function Expand-NvcpTemplate {
 function New-NvcpSoap([string]$Action, [string]$Body, [switch]$Secured) {
     $to = $script:NvcpSoapAddress
     if ($Secured) { $to += '/secured' }
-    $created = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+    # RFC 3339 UTC: do not inherit a local calendar or time separator.
+    $created = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [Globalization.CultureInfo]::InvariantCulture)
     return Expand-NvcpTemplate 'Envelope' @{
         ACTION="$script:NvcpSoapNamespace/$Action"; MESSAGE_ID=[guid]::NewGuid().ToString()
         TO=$to; CREATED=$created; EXPIRES=$script:NvcpSoapExpiry; BODY=$Body
@@ -66,7 +67,7 @@ function Invoke-NvcpSoap([string]$Action, [string]$Body, [switch]$Secured) {
 }
 
 function Get-NvcpFileUrl([string]$Category, [string]$FullName, [version]$OsVersion) {
-    $cookieBody = Expand-NvcpTemplate 'GetCookie' @{CURRENT_TIME=[DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')}
+    $cookieBody = Expand-NvcpTemplate 'GetCookie' @{CURRENT_TIME=[DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [Globalization.CultureInfo]::InvariantCulture)}
     $doc = Invoke-NvcpSoap 'GetCookie' $cookieBody
     $cookie = $doc.SelectSingleNode('//*[local-name()="GetCookieResult"]')
     if ($null -eq $cookie) { throw 'Microsoft FE3 returned no update cookie.' }
