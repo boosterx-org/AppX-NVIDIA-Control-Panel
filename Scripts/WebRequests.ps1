@@ -17,6 +17,7 @@ function Invoke-NvcpRequest([uri]$Uri, [string]$Body = '', [string]$Destination 
     $request.Timeout = $script:NvcpTimeoutMs; $request.ReadWriteTimeout = $script:NvcpTimeoutMs
     $request.UserAgent = 'NVCPL-Standalone/1.0'
     if ($Body) {
+        # Upstream FE3 compatibility identity, not the installed Windows Update version.
         $request.UserAgent = 'Windows-Update-Agent/10.0.10011.16384 Client-Protocol/2.1'
         $request.Method = 'POST'; $request.ContentType = 'application/soap+xml; charset=utf-8'
         $data = [Text.Encoding]::UTF8.GetBytes($Body); $request.ContentLength = $data.Length
